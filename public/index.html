@@ -4,18 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Image Converter - Convert PNG, GIF, WEBP to JPG Online Free</title>
-    <meta name="description" content="A fast and free online tool to convert any image format like PNG, GIF, WEBP, TIF, and SVG to high-quality JPG. Drag and drop your files to start converting instantly.">
+    <meta name="description" content="A fast and free online tool to convert PNG, GIF, WEBP, TIF, and SVG images to high-quality JPG with quality control, transparency background selection, and ZIP download.">
     <meta name="keywords" content="image converter, convert to jpg, png to jpg, gif to jpg, webp to jpg, image to jpg, online converter, reduce image size, image compressor">
+    <link rel="canonical" href="https://convert-to-jpg.imagecompress.in/">
     <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Image Converter - Convert to JPG">
+    <meta property="og:title" content="Image Converter - Convert PNG, GIF, WEBP to JPG Online Free">
+    <meta property="og:description" content="Convert PNG, GIF, WEBP, TIF, and SVG images to high-quality JPG in batches with adjustable quality and instant ZIP download.">
+    <meta property="og:url" content="https://convert-to-jpg.imagecompress.in/">
+    <meta property="og:image" content="https://convert-to-jpg.imagecompress.in/icon.png">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Image Converter - Convert PNG, GIF, WEBP to JPG Online Free">
+    <meta name="twitter:description" content="Convert PNG, GIF, WEBP, TIF, and SVG images to high-quality JPG in batches with adjustable quality and instant ZIP download.">
+    <meta name="twitter:image" content="https://convert-to-jpg.imagecompress.in/icon.png">
 
     <!-- Google AdSense মূল স্ক্রিপ্ট -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8732458645979427"
      crossorigin="anonymous"></script>
-    
+
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- ========== Schema.org Structured Data ========== -->
     <script type="application/ld+json">
     {
@@ -24,9 +39,10 @@
       "name": "Image Converter - Convert to JPG",
       "url": "https://convert-to-jpg.imagecompress.in/",
       "image": "https://convert-to-jpg.imagecompress.in/icon.png",
-      "description": "A professional-grade online tool to convert PNG, GIF, WEBP, and TIF images to high-quality JPG format instantly.",
+      "description": "A professional-grade online tool to convert PNG, GIF, WEBP, TIF, and SVG images to high-quality JPG format instantly.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All",
+      "dateModified": "2026-11-27",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -34,17 +50,48 @@
         "availability": "https://schema.org/InStock"
       },
       "featureList": [
-        "Convert PNG to JPG",
-        "Convert WEBP to JPG",
-        "Convert GIF to JPG",
-        "Batch conversion support",
-        "High-quality output"
+        "Convert PNG, GIF, WEBP, TIF, and SVG to JPG",
+        "Adjustable JPG output quality slider",
+        "White or black background fill for transparent images",
+        "Batch conversion up to 20 images with ZIP download"
       ],
       "author": {
           "@type": "Organization",
           "name": "ImageCompress.in",
           "url": "https://www.imagecompress.in/"
       }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why should I convert my images to JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPG is the most popular image format for the web. It offers excellent compression, resulting in smaller file sizes that make your website load faster and make images easier to share via email or social media."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will converting to JPG reduce my image quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPG uses a lossy compression method, which means some minor quality loss can occur to achieve a smaller file size. However, you can adjust the JPG quality slider to produce crisp output where the difference is virtually unnoticeable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert a PNG with a transparent background to JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you can. Since JPG does not support transparency, transparent areas are filled with a solid background color (white by default, or black if selected) during conversion."
+          }
+        }
+      ]
     }
     </script>
     <!-- ================================================== -->
@@ -79,121 +126,146 @@
 
         <!-- মাঝখানের মূল কন্টেন্ট -->
         <main class="main-column">
-            <div class="intro-text">
-                <h2>Convert any Image to JPG</h2>
-                <p>A professional-grade tool to convert PNG, GIF, WEBP, TIF to JPG with unparalleled quality.</p>
-            </div>
+            <div class="container">
+                <div class="intro-text">
+                    <h1>Convert any Image to JPG</h1>
+                    <p>Convert PNG, GIF, WEBP, TIF, and SVG images to high-quality JPG in batches, then download individually or as a ZIP.</p>
+                </div>
 
-            <div class="upload-container">
-                <div class="drop-zone" id="drop-zone">
-                    <div class="drop-zone-content">
-                        <img src="upload.png" alt="Upload Icon" class="upload-icon">
-                        <h3>Drag & Drop files here</h3>
-                        <p>or</p>
-                        <label for="file-input" class="browse-btn">Browse Files</label>
-                        <input type="file" id="file-input" multiple accept="image/*">
-                        <p class="supported-formats">PNG, GIF, WEBP, TIF, SVG Files are supported</p>
+                <div class="converter-body">
+                    <div class="upload-area" id="drop-zone" role="button" tabindex="0" aria-label="Upload images to convert to JPG">
+                        <div class="upload-content">
+                            <img src="upload.png" alt="Upload Icon" class="upload-icon-img">
+                            <p class="upload-title"><strong>Drag &amp; drop</strong> image files here, or <strong>click to browse</strong> (Max 20).</p>
+                            <small class="upload-subtitle">Supports PNG, GIF, WEBP, TIF, and SVG (100% in-browser, up to 25MB per file)</small>
+                        </div>
+                        <input type="file" id="file-input" multiple accept="image/*,.tif,.tiff,.svg" hidden>
+                    </div>
+
+                    <div class="upload-feedback hidden" id="upload-feedback" role="status" aria-live="polite"></div>
+
+                    <div class="controls-area hidden" id="controls-area">
+                        <div class="format-control">
+                            <label for="bg-select">Transparent background</label>
+                            <div class="select-wrapper">
+                                <select id="bg-select">
+                                    <option value="white">White</option>
+                                    <option value="black">Black</option>
+                                </select>
+                                <svg class="select-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                        </div>
+                        <button type="button" class="action-button convert-btn" id="convert-all-btn">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                            <span>Convert</span>
+                        </button>
+                    </div>
+
+                    <div class="quality-control hidden" id="quality-control">
+                        <label for="quality-slider">JPG Quality <span id="quality-value">90%</span></label>
+                        <input type="range" id="quality-slider" min="10" max="100" value="90" step="5">
+                    </div>
+
+                    <div class="file-list-section hidden" id="file-list-section">
+                        <div class="file-list-area" id="preview-container"></div>
+                    </div>
+
+                    <div class="footer-actions hidden" id="footer-actions">
+                        <button type="button" class="action-button download-zip-btn" id="download-all-btn">Download All (.zip)</button>
+                        <button type="button" class="action-button clear-btn" id="clear-all-btn">Clear All</button>
                     </div>
                 </div>
-                
-                <div class="preview-container" id="preview-container"></div>
-                
-                <div class="action-buttons" id="action-buttons">
-                    <button id="convert-all-btn" class="action-btn convert">Convert All to JPG</button>
-                    <button id="download-all-btn" class="action-btn download-zip">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                        <span>Download All (.zip)</span>
-                    </button>
-                    <button id="clear-all-btn" class="action-btn clear">Clear All</button>
-                </div>
             </div>
 
+            <!-- SEO Accordion সেকশন -->
             <div class="seo-content-section">
                 <!-- আইটেম ১ -->
                 <div class="accordion-item">
-                    <button class="accordion-header">
+                    <button type="button" class="accordion-header" aria-expanded="false">
                         <span>How to Convert Images to JPG</span>
-                        <span class="accordion-icon">+</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="accordion-content">
                         <div class="content-inner">
-                            <p>Converting your images to JPG format with our tool is incredibly easy. Just follow these steps:</p>
+                            <p>Converting your images to JPG format with our tool is quick and straightforward:</p>
                             <ol>
-                                <li><strong>Select Your Images:</strong> Click the "Browse Files" button or simply drag and drop your image files (like PNG, GIF, WEBP, etc.) into the upload area.</li>
-                                <li><strong>Start Conversion:</strong> Click the "Convert All to JPG" button. Our powerful server will process your images instantly.</li>
-                                <li><strong>Download Your JPGs:</strong> Once converted, a "Download" button will appear for each image. You can download them individually or click "Download All (.zip)" to get all your converted images in a single ZIP file.</li>
+                                <li><strong>Select Your Images:</strong> Drag and drop your image files (PNG, GIF, WEBP, TIF, or SVG) into the upload area, or click to browse and select them from your device.</li>
+                                <li><strong>Adjust Settings:</strong> Choose a background fill (white or black) for any transparent areas and set your preferred JPG quality level.</li>
+                                <li><strong>Start Conversion:</strong> Click the “Convert” button. Your browser processes your images locally in memory and converts them to JPG.</li>
+                                <li><strong>Download Your JPGs:</strong> Once converted, a “Download” button will appear for each image. You can download them individually or click “Download All (.zip)” to get all your converted images in a single ZIP file.</li>
                             </ol>
                         </div>
                     </div>
                 </div>
                 <!-- আইটেম ২ -->
                 <div class="accordion-item">
-                    <button class="accordion-header">
+                    <button type="button" class="accordion-header" aria-expanded="false">
                         <span>Why Choose Our Image to JPG Converter</span>
-                        <span class="accordion-icon">+</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="accordion-content">
                         <div class="content-inner">
-                            <p>Our tool offers a seamless and powerful conversion experience. Here’s what makes us different:</p>
+                            <p>Our tool gives you fast, reliable JPG conversion:</p>
                             <ul>
-                                <li><strong>High-Quality Conversion:</strong> We use advanced processing to ensure your images are converted to high-quality JPGs with optimal file sizes.</li>
-                                <li><strong>Batch Conversion:</strong> Save time by converting multiple images at once. No need to process files one by one.</li>
-                                <li><strong>Supports Multiple Formats:</strong> Whether your original image is a PNG, GIF, WEBP, or TIF, our tool can handle it.</li>
-                                <li><strong>Fast and Secure:</strong> Your files are processed on our secure server and are automatically deleted after a short period to protect your privacy.</li>
-                                <li><strong>Completely Free:</strong> Enjoy unlimited conversions without any cost or limitations.</li>
+                                <li><strong>High-Quality Conversion:</strong> We use optimized JPEG encoding with adjustable quality to balance crisp detail and compact file size.</li>
+                                <li><strong>Batch Conversion:</strong> Save time by converting up to 20 images at once in a single batch.</li>
+                                <li><strong>Supports Multiple Formats:</strong> Whether your original image is a PNG, GIF, WEBP, TIF, or SVG, our tool handles it cleanly.</li>
+                                <li><strong>100% Client-Side Privacy:</strong> Your images are converted directly in your browser with zero server load (with automatic fallback only for formats like TIFF that browsers cannot natively decode).</li>
+                                <li><strong>Completely Free:</strong> Enjoy fast conversions without registration or watermarks.</li>
                             </ul>
                         </div>
                     </div>
                 </div>
                 <!-- আইটেম ৩ -->
                 <div class="accordion-item">
-                    <button class="accordion-header">
+                    <button type="button" class="accordion-header" aria-expanded="false">
                         <span>Frequently Asked Questions (FAQ)</span>
-                        <span class="accordion-icon">+</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="accordion-content">
                         <div class="content-inner">
-                            <h3>Why should I convert my images to JPG?</h3>
+                            <h2>Why should I convert my images to JPG?</h2>
                             <p>JPG is the most popular image format for the web. It offers excellent compression, resulting in smaller file sizes that make your website load faster and make images easier to share via email or social media. It is ideal for photographs and complex images.</p>
-                            <h3>Will converting to JPG reduce my image quality?</h3>
-                            <p>JPG uses a "lossy" compression method, which means some minor quality loss can occur to achieve a smaller file size. However, our converter is optimized to produce high-quality JPGs where the quality difference is virtually unnoticeable to the human eye.</p>
-                            <h3>Can I convert a PNG with a transparent background to JPG?</h3>
-                            <p>Yes, you can. However, please note that the JPG format does not support transparency. When you convert a transparent PNG to JPG, the transparent areas will be filled with a solid color, typically white.</p>
+                            <h2>Will converting to JPG reduce my image quality?</h2>
+                            <p>JPG uses a “lossy” compression method, which means some minor quality loss can occur to achieve a smaller file size. Using the JPG quality slider (90% by default) produces crisp JPGs where the quality difference is virtually unnoticeable to the human eye.</p>
+                            <h2>Can I convert a PNG with a transparent background to JPG?</h2>
+                            <p>Yes, you can. Since the JPG format does not support transparency, transparent areas are filled with a solid background color (white by default, or black if you select it before converting).</p>
                         </div>
                     </div>
                 </div>
-                 <!-- আইটেম ৪: SEO Article (নতুন এবং বিস্তারিত) -->
-                 <div class="accordion-item">
-                    <button class="accordion-header">
+                <!-- আইটেম ৪: SEO Article -->
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false">
                         <span>A Guide to the JPG Format</span>
-                        <span class="accordion-icon">+</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="accordion-content">
                         <div class="content-inner">
-                            <p>In the visually-driven internet of today, images are not just decorations; they are the cornerstone of communication, engagement, and user experience. From detailed product photos to vibrant blog banners, high-quality visuals are essential. However, this quality often comes at a cost: large file sizes. These heavy images can drastically slow down website loading times, frustrate mobile users, and negatively impact search engine rankings. This is where the strategic use of an <strong>image converter</strong> becomes a game-changer, and understanding why you should <strong>convert to JPG</strong> is the first step towards digital optimization.</p>
-                            <p>This comprehensive guide explores the world of the JPG format. We will delve into why it remains the king of web photography, how a powerful <strong>online converter</strong> can streamline your workflow, and provide practical tips for converting various formats like <strong>PNG to JPG</strong>, <strong>GIF to JPG</strong>, and <strong>WEBP to JPG</strong> effectively.</p>
-                            <h3>What Exactly is JPG and Why Its Popularity Endures?</h3>
-                            <p>JPG, or JPEG (Joint Photographic Experts Group), is the most common image format used in digital photography and on the web. Its defining feature is its use of a "lossy" compression algorithm. But what does that mean? Lossy compression works by cleverly analyzing an image and permanently removing redundant or less noticeable data. A high-quality <strong>image to jpg</strong> conversion process discards information that the human eye is least likely to perceive, such as subtle variations in color within a large, complex photograph. The result is a dramatic reduction in file size with minimal perceptible loss in quality. This incredible efficiency is why JPG has been the standard for over three decades.</p>
-                            <h3>The Overwhelming Benefits: Why You Should Convert to JPG</h3>
-                            <p>Using a tool to <strong>convert image to jpg</strong> isn't just a technical step; it's a strategic move with far-reaching benefits for any digital presence.</p>
-                            <p><strong>1. Supercharge Your Website's Loading Speed:</strong> Page speed is no longer a suggestion; it's a requirement. Google has confirmed that site speed is a critical ranking factor. Large images are the number one culprit behind slow-loading pages. By using an <strong>online image converter</strong> to make your images smaller, you can significantly cut down loading times. A faster website leads to a better user experience, lower bounce rates, and a direct positive impact on your SEO performance.</p>
-                            <p><strong>2. Enhance User Experience Across All Devices:</strong> In an era of mobile-first browsing, users have little patience for slow-loading content. A visitor on a cellular network is unlikely to wait more than a few seconds for a heavy image to load. When you <strong>convert PNG to JPG</strong> or other heavy formats, you ensure your visuals are delivered almost instantly, keeping users engaged and happy, regardless of their connection speed.</p>
-                            <p><strong>3. Save on Storage and Bandwidth:</strong> For website owners, smaller image files mean less server storage is required and less bandwidth is consumed with each visitor, potentially lowering hosting costs. For users, it means less data is used to view your content. It’s a win-win situation for everyone involved.</p>
-                            <p><strong>4. Universal Compatibility and Easy Sharing:</strong> JPG is the most universally supported image format in the world. Every modern browser, operating system, and image-editing software can open and display a JPG file without any issues. This ensures that when you share an image, the recipient will be able to view it. This compatibility is crucial for email attachments, social media posts, and professional presentations.</p>
-                            <h3>A Practical Guide: PNG to JPG, GIF to JPG, and More</h3>
+                            <p>In the visually-driven internet of today, images are not just decorations; they are the cornerstone of communication, engagement, and user experience. From detailed product photos to vibrant blog banners, high-quality visuals are essential. However, this quality often comes at a cost: large file sizes. These heavy images can drastically slow down website loading times, frustrate mobile users, and negatively impact search engine rankings. This is where using an <strong>image converter</strong> makes a practical difference, and understanding why you should <strong>convert to JPG</strong> is the first step towards digital optimization.</p>
+                            <p>This comprehensive guide explores the world of the JPG format. We will delve into why it remains the king of web photography, how an <strong>online converter</strong> can speed up your workflow, and provide practical tips for converting various formats like <strong>PNG to JPG</strong>, <strong>GIF to JPG</strong>, and <strong>WEBP to JPG</strong> effectively.</p>
+                            <h2>What Exactly is JPG and Why Its Popularity Endures?</h2>
+                            <p>JPG, or JPEG (Joint Photographic Experts Group), is the most common image format used in digital photography and on the web. Its defining feature is its use of a “lossy” compression algorithm. Lossy compression works by analyzing an image and discarding subtle color variations that the human eye is least likely to perceive. The result is a dramatic reduction in file size with minimal perceptible loss in quality. This efficiency is why JPG has been the standard for over three decades.</p>
+                            <h2>The Overwhelming Benefits: Why You Should Convert to JPG</h2>
+                            <p>Using a tool to <strong>convert image to jpg</strong> isn’t just a technical step; it’s a strategic move with far-reaching benefits for any digital presence.</p>
+                            <p><strong>1. Speed Up Your Website’s Loading Time:</strong> Page speed is a critical ranking factor. Large images are the number one culprit behind slow-loading pages. By using an <strong>online image converter</strong> to make your images smaller, you can significantly cut down loading times, reduce bounce rates, and support stronger Core Web Vitals.</p>
+                            <p><strong>2. Enhance User Experience Across All Devices:</strong> In an era of mobile-first browsing, visitors on cellular networks expect visuals to load quickly. Converting heavy PNGs or TIFFs to JPG ensures your images are delivered promptly regardless of connection speed.</p>
+                            <p><strong>3. Save on Storage and Bandwidth:</strong> Smaller image files mean less storage is required and less bandwidth is consumed with each visitor, keeping hosting lean and downloads fast.</p>
+                            <p><strong>4. Universal Compatibility and Easy Sharing:</strong> JPG is the most universally supported image format in the world. Every modern browser, operating system, and image-editing application can open and display a JPG file without any issues.</p>
+                            <h2>A Practical Guide: PNG to JPG, GIF to JPG, and More</h2>
                             <p>Different image formats serve different purposes. Understanding when to convert them is key to effective optimization.</p>
-                            <p><strong>When to Convert PNG to JPG:</strong> PNG (Portable Network Graphics) is a lossless format, meaning it preserves all image data. This makes it perfect for graphics with sharp lines, text, logos, or images requiring a transparent background. However, for photographs, PNG files are often excessively large. You should always convert a <strong>PNG to JPG</strong> when:</p>
+                            <h3>When to Convert PNG to JPG</h3>
+                            <p>PNG (Portable Network Graphics) is a lossless format ideal for graphics with sharp lines, text, logos, or transparent backgrounds. For photographs, however, PNG files are often unnecessarily large. You should convert a <strong>PNG to JPG</strong> when:</p>
                             <ul>
                                 <li>The image is a photograph or has complex color gradients.</li>
                                 <li>A transparent background is not needed.</li>
                                 <li>Reducing the file size is a top priority for web performance.</li>
                             </ul>
-                            <p><strong>When to Convert GIF to JPG:</strong> GIF (Graphics Interchange Format) is an older format limited to 256 colors, making it suitable for simple animations and logos. For static images, especially photographs, a GIF will have a larger file size and lower color quality than an equivalent JPG. Converting a static <strong>GIF to JPG</strong> will result in a much smaller file with millions of colors, leading to a far better-looking image.</p>
-                            <h3>How Our Tool Streamlines the Conversion Process</h3>
-                            <p>Our free <strong>image converter online</strong> is designed to make this entire process effortless. We've eliminated the complicated steps and focused on a simple, powerful workflow. Unlike other tools that may require software installation, our platform works directly in your browser.</p>
-                            <p>The process is simple: drag and drop your files—whether they are PNGs, GIFs, or WEFPs—into the upload area. Our server-side processing engine takes care of the heavy lifting. It analyzes each image and applies an optimized conversion algorithm to create a high-quality JPG. Once the process is complete, you can download your newly optimized images individually or as a convenient ZIP file. We prioritize your privacy by ensuring all uploaded files are automatically deleted from our servers after a short period.</p>
-                            <h3>Conclusion: The Smart Choice for Modern Web Imagery</h3>
-                            <p>In conclusion, mastering the art of image optimization is fundamental to digital success. The JPG format remains the undisputed champion for web photography due to its unmatched balance of quality and file size. Whether you're a blogger, a marketer, an e-commerce store owner, or simply someone looking to share photos more efficiently, a reliable tool to <strong>convert to JPG</strong> is essential. By offering a fast, secure, and user-friendly platform, our tool empowers you to take control of your images. Stop letting large, unoptimized files hinder your performance. Use our free <strong>image to jpg</strong> converter today and unlock the full potential of your visual content.</p>
+                            <h3>When to Convert GIF to JPG</h3>
+                            <p>GIF (Graphics Interchange Format) is limited to 256 colors, making it suitable for simple animations and flat-color graphics. For static images, converting a static <strong>GIF to JPG</strong> yields a smaller file with millions of colors.</p>
+                            <h2>How Our Tool Simplifies the Conversion Process</h2>
+                            <p>Our free <strong>image converter online</strong> keeps the entire process straightforward. Drag and drop your files (whether PNG, GIF, WEBP, TIF, or SVG) into the upload area, adjust your quality and transparency background preference, and click Convert. Once finished, download your newly optimized JPGs individually or together in a single ZIP archive.</p>
+                            <h2>Conclusion: The Smart Choice for Modern Web Imagery</h2>
+                            <p>Mastering image optimization is fundamental to digital success. The JPG format remains a reliable standard for web photography due to its balance of quality and file size. Use our free <strong>image to jpg</strong> converter whenever you need fast, universally compatible JPGs.</p>
                         </div>
                     </div>
                 </div>
@@ -217,7 +289,7 @@
 
     <footer class="site-footer">
         <div class="footer-content">
-            <p class="copyright">&copy; 2025 imagecompress.in All Rights Reserved.</p>
+            <p class="copyright">&copy; 2025 imagecompress.in</p>
             <nav class="footer-nav">
                 <a href="https://www.imagecompress.in/about-us/" target="_blank">About Us</a>
                 <a href="https://www.imagecompress.in/contact-us/" target="_blank">Contact Us</a>
@@ -228,19 +300,28 @@
             </nav>
         </div>
     </footer>
-    
+
     <template id="file-preview-template">
-        <div class="file-preview-item">
-            <img class="thumbnail" src="" alt="Preview">
-            <div class="file-details">
+        <div class="file-item">
+            <img class="thumbnail" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image preview">
+            <div class="file-info">
                 <p class="file-name">filename.png</p>
-                <p class="file-size">128 KB</p>
+                <p class="file-meta">
+                    <span class="file-size">128 KB</span>
+                    <span class="file-status-text">Waiting to convert</span>
+                </p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
             </div>
-            <div class="status-indicator"></div>
-            <div class="action-area"></div>
+            <div class="file-action">
+                <button type="button" class="remove-file-btn" aria-label="Remove file" title="Remove file">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
         </div>
     </template>
-    
+
     <script src="script.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -248,17 +329,16 @@
             accordionHeaders.forEach(header => {
                 header.addEventListener('click', () => {
                     const content = header.nextElementSibling;
-                    const icon = header.querySelector('.accordion-icon');
                     const isActive = header.classList.contains('active');
                     accordionHeaders.forEach(h => {
                         h.classList.remove('active');
+                        h.setAttribute('aria-expanded', 'false');
                         h.nextElementSibling.style.maxHeight = null;
-                        h.querySelector('.accordion-icon').textContent = '+';
                     });
                     if (!isActive) {
                         header.classList.add('active');
+                        header.setAttribute('aria-expanded', 'true');
                         content.style.maxHeight = content.scrollHeight + 'px';
-                        icon.textContent = '−';
                     }
                 });
             });

@@ -5,64 +5,120 @@ const archiver = require('archiver');
 const path = require('path');
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
+
+const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB
+const MAX_FILES = 20;
 
 const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
+const upload = multer({
+    storage,
+    limits: {
+        fileSize: MAX_FILE_SIZE,
+        files: MAX_FILES,
+    },
+});
 
 app.use(express.static('public'));
 
-// Endpoint 1: একটিমাত্র ফাইল কনভার্ট করার জন্য
+function parseQuality(raw) {
+    const parsed = parseInt(raw, 10);
+    if (Number.isNaN(parsed)) return 90;
+    return Math.min(100, Math.max(10, parsed));
+}
+
+function parseBackground(raw) {
+    if (raw === 'black' || raw === '#000000') return '#000000';
+    return '#ffffff';
+}
+
+async function convertToJpg(buffer, quality, background) {
+    return sharp(buffer)
+        .rotate()
+        .flatten({ background })
+        .jpeg({ quality, mozjpeg: true })
+        .toBuffer();
+}
+
+// Endpoint 1: Convert a single image to JPG
 app.post('/convert-single', upload.single('image'), async (req, res) => {
     if (!req.file) {
         return res.status(400).json({ error: 'No file uploaded.' });
     }
 
+    const quality = parseQuality(req.body.quality);
+    const background = parseBackground(req.body.background);
+
     try {
-        const outputBuffer = await sharp(req.file.buffer)
-            .jpeg({ quality: 90 })
-            .toBuffer();
-        
+        const outputBuffer = await convertToJpg(req.file.buffer, quality, background);
         res.set('Content-Type', 'image/jpeg');
         res.send(outputBuffer);
-
     } catch (err) {
-        console.error(`Failed to convert file:`, err);
+        console.error('Failed to convert file:', err);
         res.status(500).json({ error: 'Failed to convert the image.' });
     }
 });
 
-
-// Endpoint 2: একাধিক ফাইলকে ZIP করার জন্য
-app.post('/convert-and-zip', upload.array('images'), async (req, res) => {
+// Endpoint 2: Convert multiple images to JPG and stream as ZIP
+app.post('/convert-and-zip', upload.array('images', MAX_FILES), async (req, res) => {
     if (!req.files || req.files.length === 0) {
-        return res.status(400).send('No files were uploaded.');
+        return res.status(400).json({ error: 'No files were uploaded.' });
+    }
+
+    const quality = parseQuality(req.body.quality);
+    const background = parseBackground(req.body.background);
+
+    const convertedEntries = [];
+    const usedNames = new Set();
+
+    for (const file of req.files) {
+        try {
+            const baseName = path.parse(file.originalname).name || 'image';
+            let outputFileName = `${baseName}.jpg`;
+            let counter = 1;
+            while (usedNames.has(outputFileName)) {
+                outputFileName = `${baseName}-${counter++}.jpg`;
+            }
+            usedNames.add(outputFileName);
+
+            const outputBuffer = await convertToJpg(file.buffer, quality, background);
+            convertedEntries.push({ name: outputFileName, buffer: outputBuffer });
+        } catch (err) {
+            console.error(`Failed to convert ${file.originalname}:`, err);
+        }
+    }
+
+    if (convertedEntries.length === 0) {
+        return res.status(500).json({ error: 'Failed to convert any of the uploaded images.' });
     }
 
     res.setHeader('Content-Type', 'application/zip');
     res.setHeader('Content-Disposition', 'attachment; filename=converted-images.zip');
 
     const archive = archiver('zip', { zlib: { level: 9 } });
-    archive.on('error', (err) => res.status(500).send({ error: err.message }));
+    archive.on('error', (err) => {
+        console.error('Archive error:', err);
+        if (!res.headersSent) {
+            res.status(500).json({ error: err.message });
+        } else {
+            res.end();
+        }
+    });
     archive.pipe(res);
 
-    for (const file of req.files) {
-        try {
-            const originalName = path.parse(file.originalname).name;
-            const outputFileName = `${originalName}.jpg`;
-            const outputBuffer = await sharp(file.buffer)
-                .jpeg({ quality: 90 })
-                .toBuffer();
-            archive.append(outputBuffer, { name: outputFileName });
-        } catch (err) {
-            console.error(`Failed to convert ${file.originalname}:`, err);
-            archive.append(`Could not convert ${file.originalname}.`, { name: `error-${file.originalname}.txt` });
-        }
+    for (const entry of convertedEntries) {
+        archive.append(entry.buffer, { name: entry.name });
     }
 
     await archive.finalize();
 });
 
+app.use((err, req, res, next) => {
+    if (err instanceof multer.MulterError) {
+        return res.status(400).json({ error: err.message });
+    }
+    return next(err);
+});
 
 app.listen(port, () => {
     console.log(`Server is running at http://localhost:${port}`);

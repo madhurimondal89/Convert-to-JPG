@@ -1,0 +1,20 @@
+# Image Converter - Convert to JPG
+
+> Free online tool to convert PNG, GIF, WEBP, TIF, and SVG images to high-quality JPG format with batch processing and ZIP download.
+
+## Overview
+
+- [Convert to JPG](https://convert-to-jpg.imagecompress.in/): Main web application for converting PNG, GIF, WEBP, TIF, and SVG images to JPG.
+- [ImageCompress.in](https://www.imagecompress.in/): Parent suite of image optimization and conversion tools.
+
+## Key Features
+
+- **Versatile Input Support**: Convert PNG, GIF, WEBP, TIF, and SVG images to standard JPG.
+- **Quality & Transparency Control**: Adjust JPG output quality (10–100%) and choose a solid background color (white or black) for transparent images.
+- **Batch Conversion**: Upload up to 20 images (up to 25MB per file) and convert them in a single batch.
+- **In-Browser Processing**: PNG, GIF, WEBP, and SVG conversions plus ZIP packaging run 100% client-side in the browser with zero server load (with automatic server fallback only for formats like TIFF).
+
+## Optional
+
+- [Sitemap](https://convert-to-jpg.imagecompress.in/sitemap.xml): XML sitemap for search engine and AI crawler discovery.
+- [Robots.txt](https://convert-to-jpg.imagecompress.in/robots.txt): Crawler access rules permitting indexing of the site.
