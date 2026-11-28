@@ -41,16 +41,26 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
 }
 
 .logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .logo img {
     height: 36px;
     width: auto;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
 }
 
 .main-nav a {
@@ -61,6 +71,7 @@ body {
     font-family: var(--font-body);
     font-weight: 500;
     font-size: var(--text-sm);
+    white-space: nowrap;
     border-radius: var(--radius-input);
     transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
