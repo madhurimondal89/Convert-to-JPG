@@ -1,0 +1,5 @@
+node_modules
+.git
+.hallmark
+.env
+npm-debug.log*

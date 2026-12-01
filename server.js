@@ -19,7 +19,42 @@ const upload = multer({
     },
 });
 
-app.use(express.static('public'));
+const cspPolicy = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.googlesyndication.com https://*.google.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: blob: https:",
+    "connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net",
+    "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.googlesyndication.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'self'",
+].join('; ');
+
+app.disable('x-powered-by');
+
+app.use((req, res, next) => {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Content-Security-Policy', cspPolicy);
+    next();
+});
+
+app.use(
+    express.static(path.join(__dirname, 'public'), {
+        setHeaders(res, filePath) {
+            const ext = path.extname(filePath).toLowerCase();
+            if (ext === '.html' || ext === '.xml' || ext === '.txt') {
+                res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+            } else {
+                res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+            }
+        },
+    })
+);
 
 function parseQuality(raw) {
     const parsed = parseInt(raw, 10);
@@ -118,6 +153,15 @@ app.use((err, req, res, next) => {
         return res.status(400).json({ error: err.message });
     }
     return next(err);
+});
+
+// Custom 404 handler
+app.use((req, res) => {
+    if (req.method === 'GET' || req.method === 'HEAD') {
+        res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+    } else {
+        res.status(404).json({ error: 'Not found.' });
+    }
 });
 
 app.listen(port, () => {
